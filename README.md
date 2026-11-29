@@ -2,6 +2,8 @@
 
 Material suplementar (Apendices A e B) do Trabalho de Conclusao de Curso de Ciencias Economicas de Guilherme Guidotti de Souza (Fundacao Herminio Ometto - FHO), sobre a viabilidade do Bitcoin como meio de pagamento (uso e custo on-chain e infraestrutura da Lightning Network).
 
+> **Versao do TCC:** os valores apresentados no TCC entregue correspondem a versao [`tcc-v5`](https://github.com/Guidottidev/tcc-lightning-network/releases/tag/tcc-v5) (31 datas de referencia, 03/2018 a 08/2025). A branch `main` contem uma extensao posterior da base (35 datas, ate 09/2026), que nao foi utilizada no TCC.
+
 ## Conteudo
 - `data/raw/` - arquivos baixados exatamente como vieram das APIs, com `registro_coleta.csv` (data da consulta, URL, status HTTP e SHA-256 de cada arquivo).
 - `data/base_tcc.csv` - base tratada, em formato longo (uma linha por indicador e data de referencia).
