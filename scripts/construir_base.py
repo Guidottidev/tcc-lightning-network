@@ -231,7 +231,19 @@ except Exception:
 cols = ["data_referencia", "data_observacao", "data_consulta", "indicador", "valor",
         "unidade", "fonte", "url", "arquivo_original", "tratamentos"]
 base = pd.DataFrame(linhas, columns=cols)
+
+# Filtro de datas comuns: so permanecem as datas de referencia em que TODOS os indicadores
+# principais (6 da mempool.space, TVL e custo on-chain) possuem registro. As demais sao
+# excluidas da base (nada e interpolado) e listadas em data/datas_excluidas.csv.
+BASE_PRINC = [i[0] for i in INDICADORES_MEMPOOL] + ["tvl_usd_milhoes", "custo_onchain_usd"]
+_cont = base[base["indicador"].isin(BASE_PRINC)].groupby("data_referencia")["indicador"].nunique()
+COMUNS = set(pd.Timestamp(x).date() for x in _cont[_cont == len(BASE_PRINC)].index)
+excl = [d.date() for d in DATAS if d.date() not in COMUNS]
+base = base[base["data_referencia"].isin(COMUNS)].reset_index(drop=True)
+DATAS = [d for d in DATAS if d.date() in COMUNS]
+print("datas comuns a todos os indicadores:", len(DATAS), "| excluidas:", [str(x) for x in excl])
 os.makedirs("data", exist_ok=True)
+pd.DataFrame({"data_referencia": excl}).to_csv(os.path.join("data", "datas_excluidas.csv"), index=False)
 base.to_csv(os.path.join("data", "base_tcc.csv"), index=False)
 
 cob = []

@@ -2,12 +2,13 @@
 
 Material suplementar (Apendices A e B) do Trabalho de Conclusao de Curso de Ciencias Economicas de Guilherme Guidotti de Souza (Fundacao Herminio Ometto - FHO), sobre a Lightning Network como infraestrutura de pagamentos em Bitcoin (infraestrutura da rede, uso e custo on-chain).
 
-> **Versao do TCC:** os valores do TCC revisado correspondem a versao [`tcc-v6`](https://github.com/Guidottidev/tcc-lightning-network/releases/tag/tcc-v6) (19 datas de referencia, 03/2021 a 08/2025). A versao anterior e a `tcc-v5` (31 datas, 03/2018 a 08/2025). A branch `main` contem uma extensao posterior da base (23 datas, 03/2021 a 09/2026), que nao foi utilizada no TCC.
+> **Versao do TCC:** os valores do TCC revisado correspondem a versao [`tcc-v7`](https://github.com/Guidottidev/tcc-lightning-network/releases/tag/tcc-v7) (14 datas de referencia em que todos os indicadores existem, 03/2021 a 08/2025). `tcc-v6` e uma versao intermediaria (19 datas). A versao anterior e a `tcc-v5` (31 datas, 03/2018 a 08/2025). A branch `main` contem uma extensao posterior da base (16 datas com todos os indicadores, 03/2021 a 03/2026), que nao foi utilizada no TCC.
 
 ## Conteudo
 - `data/raw/` - arquivos baixados exatamente como vieram das APIs, com `registro_coleta.csv` (data da consulta, URL, status HTTP e SHA-256 de cada arquivo).
 - `data/base_tcc.csv` - base tratada, em formato longo (uma linha por indicador e data de referencia).
-- `data/cobertura.csv` - quantas das 23 datas de referencia possuem registro em cada indicador.
+- `data/cobertura.csv` - quantas das 16 datas de referencia possuem registro em cada indicador (as medias trimestrais podem ter menos).
+- `data/datas_excluidas.csv` - datas trimestrais excluidas por faltar registro em algum indicador principal.
 - `scripts/` - codigo em Python: `coletar_dados.py`, `construir_base.py` e `figuras.py`.
 - `figuras/` - figuras geradas a partir da base: `fig1_capacidade.png`, `fig2_tvl.png`, `fig3_canais.png`, `fig4_nos.png` e `fig5_custo_onchain.png, fig6_transacoes_onchain.png`.
 - `.github/workflows/coletar-dados.yml` - executa os tres scripts nos servidores do GitHub (acionamento manual em Actions).
@@ -17,10 +18,10 @@ Material suplementar (Apendices A e B) do Trabalho de Conclusao de Curso de Cien
 - DeFiLlama - valor total bloqueado (TVL) (`/protocol/lightning-network`).
 - Blockchain.com - total diario de taxas em USD (`/charts/transaction-fees-usd`) e numero diario de transacoes confirmadas (`/charts/n-transactions`), usados para calcular o custo medio on-chain por transacao (taxas / transacoes; exclui o subsidio de bloco).
 
-Dados consultados em 03 e 04/11/2026 (a base final usa os arquivos de 04/11/2026); as series brutas vao ate outubro/novembro de 2026 e a base usa as datas de referencia de 31/03/2021 a 30/09/2026. Os valores devem ser conferidos nas fontes: as APIs podem ser revisadas e o endpoint `all` da mempool.space nao consta da lista de intervalos da documentacao consultada.
+Dados consultados em 03 e 04/11/2026 (a base final usa os arquivos de 04/11/2026); as series brutas vao ate outubro/novembro de 2026 e a base usa datas de referencia de 31/03/2021 a 31/03/2026. Os valores devem ser conferidos nas fontes: as APIs podem ser revisadas e o endpoint `all` da mempool.space nao consta da lista de intervalos da documentacao consultada.
 
 ## Regras de tratamento
-- 23 datas de referencia: ultimo dia de cada trimestre de 31/03/2021 a 30/09/2026 (ultimo trimestre completo anterior a coleta). O inicio em 31/03/2021 e a primeira data com registro em todas as fontes (limitado pelo TVL da DeFiLlama); as series da mempool.space e da Blockchain.com comecam antes, mas nao sao usadas na base.
+- 23 datas candidatas (ultimo dia de cada trimestre de 31/03/2021 a 30/09/2026, ultimo trimestre completo anterior a coleta), das quais permanecem as 16 em que todos os indicadores principais possuem registro (filtro de datas comuns). O inicio em 31/03/2021 e a primeira data com registro em todas as fontes (limitado pelo TVL da DeFiLlama); as series da mempool.space e da Blockchain.com comecam antes, mas nao sao usadas na base.
 - Para cada data usa-se a observacao real mais proxima anterior ou igual a ela (tratamento T3); a data efetiva fica em `data_observacao`.
 - Se a observacao anterior estiver a mais de 45 dias da data de referencia, a data fica sem registro. Nada e interpolado ou estimado.
 - Conversoes de unidade (T1): satoshis para BTC; USD para milhoes de USD.
@@ -30,9 +31,8 @@ Dados consultados em 03 e 04/11/2026 (a base final usa os arquivos de 04/11/2026
 - Descarte por inconsistencia da fonte (T8): a mempool.space nao publicou observacoes entre 10/03 e 25/08/2026 e, no retorno, registrou valores identicos em dias consecutivos (26 a 29/08/2026) seguidos de um snapshot de 3 canais e 0,22 BTC repetido por 52 dias (30/08 a 20/10/2026). Esses 56 registros sao descartados como falha de coleta da fonte; as datas 30/06/2026 e 30/09/2026 ficam sem registro para os indicadores da mempool.space. A observacao de 21/10/2026 (22.680 canais; 2.531 BTC) e posterior ao periodo e nao e utilizada.
 
 ## Lacunas conhecidas
-- Sem registro na mempool.space: 31/12/2021, 31/12/2023, 31/03/2024, 30/06/2024, 30/09/2024, 30/06/2026 e 30/09/2026 (7 de 23 datas).
-- O TVL (DeFiLlama) possui registro nas 23 datas, de 31/03/2021 a 30/09/2026.
-- O custo on-chain e as transacoes on-chain (Blockchain.com) possuem registro nas 23 datas.
+- Excluidas por falta de registro na mempool.space: 31/12/2021, 31/12/2023, 31/03/2024, 30/06/2024, 30/09/2024, 30/06/2026 e 30/09/2026 (7 de 23 datas).
+- O TVL (DeFiLlama), o custo on-chain e as transacoes on-chain (Blockchain.com) possuem registro nas 23 datas candidatas.
 - A serie diaria da mempool.space apresenta, em alguns dias, contagens de canais e nos sensivelmente menores que as dos dias vizinhos (provavel sincronizacao parcial do grafo da rede). Esses dias nao sao removidos; as medias trimestrais (T7) atenuam o efeito.
 
 ## Limitacoes
