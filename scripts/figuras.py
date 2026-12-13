@@ -27,6 +27,7 @@ import matplotlib.dates as mdates
 INICIO = "2021-03-31"  # primeira data com registro em todas as fontes (TVL: marco/2021)
 DATAS = list(pd.date_range(INICIO, "2025-06-30", freq="QE")) + [pd.Timestamp("2025-08-31")]
 os.makedirs("figuras", exist_ok=True)
+plt.rcParams.update({"axes.labelsize": 13, "xtick.labelsize": 12, "ytick.labelsize": 12})
 b = pd.read_csv(os.path.join("data", "base_tcc.csv"), parse_dates=["data_referencia"])
 
 def serie(ind):
@@ -40,12 +41,13 @@ def estilo(ax):
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
 def nota(fig, fonte):
-    fig.text(0.01, 0.01,
-             f"Fonte: {fonte}. Datas de referencia trimestrais; lacunas indicam datas sem observacao disponivel. Elaboracao propria.",
-             fontsize=7, style="italic")
+    import textwrap
+    txt = textwrap.fill(f"Fonte: {fonte}. Datas de referência trimestrais; lacunas indicam datas excluídas por falta de registro em algum indicador. Elaboração própria.", 105)
+    fig.text(0.01, 0.005, txt, fontsize=9, style="italic")
 
 def salva(fig, arquivo):
-    plt.tight_layout(rect=[0, 0.05, 1, 1])
+    plt.rcParams.update({"axes.labelsize": 13, "xtick.labelsize": 12, "ytick.labelsize": 12})
+    plt.tight_layout(rect=[0, 0.09, 1, 1])
     plt.savefig(os.path.join("figuras", arquivo), bbox_inches="tight")
     plt.close(fig)
 
@@ -54,38 +56,38 @@ def uma(ind, titulo, rotulo, fonte, arquivo):
     if s.notna().sum() == 0:
         print("sem dados:", ind)
         return
-    fig, ax = plt.subplots(figsize=(9, 4.2), dpi=200)
-    ax.plot(s.index, s.values, marker="o", markersize=4, linewidth=1.5)
-    ax.set_title(titulo, fontsize=12, fontweight="bold")
+    fig, ax = plt.subplots(figsize=(7, 4.2), dpi=200)
+    ax.plot(s.index, s.values, marker="o", markersize=5, linewidth=2)
+    ax.set_title(titulo, fontsize=14, fontweight="bold")
     ax.set_ylabel(rotulo)
     estilo(ax)
     nota(fig, fonte)
     salva(fig, arquivo)
 
 uma("capacidade_btc", "Capacidade da Lightning Network", "BTC", "mempool.space", "fig1_capacidade.png")
-uma("tvl_usd_milhoes", "Valor Total Bloqueado (TVL)", "US$ milhoes", "DeFiLlama", "fig2_tvl.png")
-uma("canais", "Canais da Lightning Network", "Numero de canais", "mempool.space", "fig3_canais.png")
+uma("tvl_usd_milhoes", "Valor Total Bloqueado (TVL)", "US$ milhões", "DeFiLlama", "fig2_tvl.png")
+uma("canais", "Canais da Lightning Network", "Número de canais", "mempool.space", "fig3_canais.png")
 
 componentes = [("nos_tor", "Tor"), ("nos_clearnet", "Clearnet"),
-               ("nos_nao_anunciados", "Nao anunciados"), ("nos_clearnet_tor", "Clearnet + Tor")]
-fig, ax = plt.subplots(figsize=(9, 4.3), dpi=200)
+               ("nos_nao_anunciados", "Não anunciados"), ("nos_clearnet_tor", "Clearnet + Tor")]
+fig, ax = plt.subplots(figsize=(7, 4.4), dpi=200)
 algum = False
 for ind, rotulo in componentes:
     s = serie(ind)
     if s.notna().sum():
-        ax.plot(s.index, s.values, marker="o", markersize=3, linewidth=1.3, label=rotulo)
+        ax.plot(s.index, s.values, marker="o", markersize=4, linewidth=1.8, label=rotulo)
         algum = True
 if algum:
-    ax.set_title("Nos da Lightning Network por tipo de conectividade", fontsize=12, fontweight="bold")
-    ax.set_ylabel("Numero de nos")
-    ax.legend(frameon=False, fontsize=8)
+    ax.set_title("Nós da Lightning Network por tipo de conectividade", fontsize=14, fontweight="bold")
+    ax.set_ylabel("Número de nós")
+    ax.legend(frameon=False, fontsize=11)
     estilo(ax)
     nota(fig, "mempool.space")
     salva(fig, "fig4_nos.png")
 
 uma("custo_onchain_usd",
-    "Custo medio on-chain do Bitcoin por transacao",
-    "US$ por transacao",
-    "Blockchain.com (taxas totais / numero de transacoes)",
+    "Custo médio on-chain do Bitcoin por transação",
+    "US$ por transação",
+    "Blockchain.com (taxas totais ÷ número de transações)",
     "fig5_custo_onchain.png")
 
