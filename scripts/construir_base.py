@@ -5,7 +5,8 @@ Uso (na raiz do repositorio): python scripts/construir_base.py
 Requer: pandas
 
 Regras (as mesmas da planilha de controle):
-- datas de referencia: ultimo dia de cada trimestre, de 2018-03-31 a 2026-09-30 (35 datas;
+- datas de referencia: ultimo dia de cada trimestre, de 2021-03-31 a 2026-09-30 (23 datas; inicio = primeira data
+  com registro em todas as fontes, pois o TVL da DeFiLlama so existe desde marco de 2021;
   ultimo trimestre completo anterior a coleta, realizada em 3 e 4 de novembro de 2026);
 - para cada data usa a observacao REAL mais proxima ANTERIOR (T3) e registra a data
   dessa observacao em data_observacao;
@@ -36,7 +37,8 @@ import pandas as pd
 MAX_DEFASAGEM_DIAS = 45
 T8_INICIO = pd.Timestamp("2026-08-26")
 T8_FIM = pd.Timestamp("2026-10-20")
-DATAS = list(pd.date_range("2018-03-31", "2026-09-30", freq="QE"))
+INICIO = "2021-03-31"  # primeira data com registro em todas as fontes (TVL: marco/2021)
+DATAS = list(pd.date_range(INICIO, "2026-09-30", freq="QE"))
 RAW = os.path.join("data", "raw")
 REG = os.path.join(RAW, "registro_coleta.csv")
 COLS_REG = ["id_fonte", "data_consulta", "momento_consulta", "url", "arquivo_original",

@@ -27,7 +27,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-DATAS = list(pd.date_range("2018-03-31", "2026-09-30", freq="QE"))
+INICIO = "2021-03-31"  # primeira data com registro em todas as fontes (TVL: marco/2021)
+DATAS = list(pd.date_range(INICIO, "2026-09-30", freq="QE"))
 os.makedirs("figuras", exist_ok=True)
 b = pd.read_csv(os.path.join("data", "base_tcc.csv"), parse_dates=["data_referencia"])
 
@@ -40,7 +41,7 @@ def estilo(ax):
     ax.grid(axis="y", color="#D9D9D9", linewidth=0.8)
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.set_xlim(pd.Timestamp("2018-01-01"), pd.Timestamp("2026-12-31"))
+    ax.set_xlim(pd.Timestamp("2020-12-01"), pd.Timestamp("2026-12-31"))
 
 def salva(fig, arquivo):
     plt.tight_layout()
