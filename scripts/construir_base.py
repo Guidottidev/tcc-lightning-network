@@ -5,7 +5,9 @@ Uso (na raiz do repositorio): python scripts/construir_base.py
 Requer: pandas
 
 Regras (as mesmas da planilha de controle):
-- datas de referencia: ultimo dia de cada trimestre, 2018-2025, mais 2025-08-31;
+- datas de referencia: ultimo dia de cada trimestre de 2021-03-31 a 2025-06-30, mais 2025-08-31.
+  O inicio (2021-03-31) e a primeira data em que TODOS os indicadores possuem registro:
+  o TVL da DeFiLlama so existe a partir de marco de 2021 (as demais series comecam em 2018);
 - para cada data usa a observacao REAL mais proxima ANTERIOR (T3) e registra a data
   dessa observacao em data_observacao;
 - se a observacao anterior estiver a mais de MAX_DEFASAGEM_DIAS da data de referencia,
@@ -27,7 +29,8 @@ import json, os, traceback
 import pandas as pd
 
 MAX_DEFASAGEM_DIAS = 45
-DATAS = list(pd.date_range("2018-03-31", "2025-06-30", freq="QE")) + [pd.Timestamp("2025-08-31")]
+INICIO = "2021-03-31"  # primeira data com registro em todas as fontes (TVL: marco/2021)
+DATAS = list(pd.date_range(INICIO, "2025-06-30", freq="QE")) + [pd.Timestamp("2025-08-31")]
 RAW = os.path.join("data", "raw")
 REG = os.path.join(RAW, "registro_coleta.csv")
 COLS_REG = ["id_fonte", "data_consulta", "momento_consulta", "url", "arquivo_original",

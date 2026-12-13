@@ -1,13 +1,13 @@
 # tcc-lightning-network
 
-Versao 1.0.0: corresponde ao material descrito nos apendices do TCC (31 datas de referencia, de 31/03/2018 a 31/08/2025). A branch `main` contem uma versao posterior, ampliada, que nao e a analisada no trabalho.
+Versao tcc-v6: corresponde ao material descrito nos apendices do TCC revisado (19 datas de referencia, de 31/03/2021 a 31/08/2025). A janela comeca em 31/03/2021 porque e a primeira data em que todas as fontes tem registro (o TVL da DeFiLlama so existe a partir de marco de 2021). Os dados brutos anteriores a 2021 continuam em `data/raw/`, mas nao entram na base nem nas figuras. A versao anterior (31 datas, desde 31/03/2018) e a tag `tcc-v5`.
 
-Material suplementar (Apendices A e B) do Trabalho de Conclusao de Curso de Ciencias Economicas de Guilherme Guidotti de Souza (Fundacao Herminio Ometto - FHO), sobre a viabilidade do Bitcoin como meio de pagamento (custo on-chain e infraestrutura da Lightning Network).
+Material suplementar (Apendices A e B) do Trabalho de Conclusao de Curso de Ciencias Economicas de Guilherme Guidotti de Souza (Fundacao Herminio Ometto - FHO), sobre a Lightning Network como infraestrutura de pagamentos em Bitcoin (infraestrutura da rede e custo on-chain que ela se propoe a evitar).
 
 ## Conteudo
 - `data/raw/` - arquivos baixados exatamente como vieram das APIs, com `registro_coleta.csv` (data da consulta, URL, status HTTP e SHA-256 de cada arquivo).
 - `data/base_tcc.csv` - base tratada, em formato longo (uma linha por indicador e data de referencia).
-- `data/cobertura.csv` - quantas das 31 datas de referencia possuem registro em cada indicador.
+- `data/cobertura.csv` - quantas das 19 datas de referencia possuem registro em cada indicador.
 - `scripts/` - codigo em Python: `coletar_dados.py`, `construir_base.py` e `figuras.py`.
 - `figuras/` - figuras geradas a partir da base: `fig1_capacidade.png`, `fig2_tvl.png`, `fig3_canais.png`, `fig4_nos.png` e `fig5_custo_onchain.png`.
 - `.github/workflows/coletar-dados.yml` - executa os tres scripts nos servidores do GitHub (acionamento manual em Actions).
@@ -20,7 +20,7 @@ Material suplementar (Apendices A e B) do Trabalho de Conclusao de Curso de Cien
 Dados consultados em 03 e 04/11/2026 (a base final usa os arquivos de 04/11/2026). Os valores devem ser conferidos nas fontes: as APIs podem ser revisadas e o endpoint `all` da mempool.space nao consta da lista de intervalos da documentacao consultada.
 
 ## Regras de tratamento
-- 31 datas de referencia: ultimo dia de cada trimestre de 2018 a junho de 2025, mais 31/08/2025.
+- 19 datas de referencia: ultimo dia de cada trimestre de 31/03/2021 a 30/06/2025, mais 31/08/2025. O inicio em 31/03/2021 e a primeira data com registro em todas as fontes (limitado pelo TVL); as series da mempool.space e da Blockchain.com comecam antes, mas nao sao usadas.
 - Para cada data usa-se a observacao real mais proxima anterior ou igual a ela (tratamento T3); a data efetiva fica em `data_observacao`.
 - Se a observacao anterior estiver a mais de 45 dias da data de referencia, a data fica sem registro. Nada e interpolado ou estimado.
 - Conversoes de unidade (T1): satoshis para BTC; USD para milhoes de USD.
@@ -29,8 +29,8 @@ Dados consultados em 03 e 04/11/2026 (a base final usa os arquivos de 04/11/2026
 
 ## Lacunas conhecidas
 - Sem registro na mempool.space: 31/12/2021, 31/12/2023, 31/03/2024, 30/06/2024 e 30/09/2024.
-- O TVL (DeFiLlama) possui registro em 19 das 31 datas, de 31/03/2021 a 31/08/2025.
-- O custo on-chain (Blockchain.com) possui registro nas 31 datas.
+- O TVL (DeFiLlama) possui registro nas 19 datas, de 31/03/2021 a 31/08/2025.
+- O custo on-chain (Blockchain.com) possui registro nas 19 datas. A mempool.space possui registro em 14 das 19 datas.
 
 ## Limitacoes
 - Os indicadores descrevem a infraestrutura observavel da rede. Nao medem volume de pagamentos, numero de usuarios ou comerciantes, nem custo de uma transferencia.

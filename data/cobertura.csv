@@ -1,9 +1,9 @@
 indicador,datas_esperadas,registros,faltando,com_T3
-capacidade_btc,31,26,5,6
-canais,31,26,5,6
-nos_tor,31,26,5,6
-nos_clearnet,31,26,5,6
-nos_nao_anunciados,31,26,5,6
-nos_clearnet_tor,31,26,5,6
-tvl_usd_milhoes,31,19,12,0
-custo_onchain_usd,31,31,0,0
+capacidade_btc,19,14,5,3
+canais,19,14,5,3
+nos_tor,19,14,5,3
+nos_clearnet,19,14,5,3
+nos_nao_anunciados,19,14,5,3
+nos_clearnet_tor,19,14,5,3
+tvl_usd_milhoes,19,19,0,0
+custo_onchain_usd,19,19,0,0

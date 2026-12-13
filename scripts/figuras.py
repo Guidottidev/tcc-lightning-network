@@ -24,7 +24,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-DATAS = list(pd.date_range("2018-03-31", "2025-06-30", freq="QE")) + [pd.Timestamp("2025-08-31")]
+INICIO = "2021-03-31"  # primeira data com registro em todas as fontes (TVL: marco/2021)
+DATAS = list(pd.date_range(INICIO, "2025-06-30", freq="QE")) + [pd.Timestamp("2025-08-31")]
 os.makedirs("figuras", exist_ok=True)
 b = pd.read_csv(os.path.join("data", "base_tcc.csv"), parse_dates=["data_referencia"])
 
